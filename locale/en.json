@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chat prompt navigation",
+    "description": "Adds Previous prompt and Next prompt buttons above the chat's back-to-bottom control. Each click scrolls to the nearest earlier or later loaded user message. A button is disabled when no prompt exists in that direction. The host's back-to-bottom control is unchanged.",
+    "detail": "docs/DETAIL.md"
+  }
+}

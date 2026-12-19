@@ -1,0 +1,58 @@
+{
+  "name": "dsh-chat-scroll-nav",
+  "version": "1.1.0",
+  "description": "Adds previous-prompt and next-prompt buttons beside the chat's back-to-bottom control.",
+  "license": "MIT",
+  "author": "DSH community contributors",
+  "homepage": "https://github.com/Huo-zai-feng-lang-li/dsh-chat-scroll-nav#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Huo-zai-feng-lang-li/dsh-chat-scroll-nav.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Huo-zai-feng-lang-li/dsh-chat-scroll-nav/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "chat",
+    "navigation",
+    "previous-prompt",
+    "next-prompt"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
