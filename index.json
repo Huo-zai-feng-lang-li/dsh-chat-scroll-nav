@@ -38,6 +38,18 @@
       },
       "versions": [
         {
+          "version": "1.2.0",
+          "publishTimestamp": 1798280956,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Huo-zai-feng-lang-li/dsh-chat-scroll-nav",
+            "commit": "412bf1cb4e7cbf13291834a907459c5d9af8fe01"
+          },
+          "engines": {
+            "dsh": "^0.4.0-alpha.2"
+          }
+        },
+        {
           "version": "1.1.0",
           "publishTimestamp": 1798277467,
           "source": {
