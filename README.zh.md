@@ -18,17 +18,28 @@ DeepSeek Harness（DSH）的 Client 插件：在聊天自带的“回到底部�
 
 ## 兼容性
 
-- 开发与验证环境：DeepSeek Harness `0.3.0-rc.4`，Desktop profile。
-- `engines.dsh`：`^0.3.0-rc.4`。
+- 开发与验证环境：DeepSeek Harness `0.4.0-alpha.2`，Desktop profile。
+- `engines.dsh`：`^0.4.0-alpha.2`。
 - 仅使用 DSH Client 已提供的 `slots`、`locale` 和 React；无第三方运行时依赖，无构建步骤。
 
 ## 安装
 
-### 通过 DSH 界面
+### 从 GitHub 安装（可一键升级）
+
+只有从 Git 提交安装的副本才能一键升级。
+
+- **通过“发现”页（推荐）**：打开 **插件 → 发现**，点 **添加索引源**，填本仓库地址 `https://github.com/Huo-zai-feng-lang-li/dsh-chat-scroll-nav`，然后在插件卡片上点 **安装**。“发现”页由可选插件 **自定义插件索引** 提供，插件页没有“发现”标签时先把它打开。
+- **手动指定提交**：在 **插件 → 已安装 → 添加插件** 里粘贴固定到完整提交的地址 `git+https://github.com/Huo-zai-feng-lang-li/dsh-chat-scroll-nav.git#<40 位提交 SHA>`（SHA 在 GitHub 的提交页复制）。
+
+从 GitHub 安装后，插件代码在 profile 的 `node_modules` 里，工作区的修改不会自动生效；改完代码请先发布新版本（见“发布新版本”）。
+
+### 通过 DSH 界面（本地目录，开发用）
 
 1. 打开 **插件 → 已安装 → 添加插件**。
 2. 选择本仓库目录（或克隆下来的目录）。
 3. 安装后确认 **聊天提问导航** 处于启用状态。
+
+> 以本地目录（`link:`）方式安装的副本没有升级通道；要一键升级请用上面的 GitHub 安装方式。
 
 ### 通过 DSH CLI
 
@@ -38,6 +49,15 @@ dsh plugin --profile desktop add ./dsh-chat-scroll-nav
 ```
 
 `dsh plugin --profile desktop ...` 会把参数转发给该 profile 的 pnpm；如果尚未启用，请在 **插件** 页打开 **聊天提问导航**。
+
+## 升级
+
+发布新版本后，在 **插件 → 发现** 里点 **刷新**（索引有约 10 分钟缓存，刷新可立即重读）：
+
+1. 插件卡片上出现 **更新** 按钮；点它，在确认框里再点 **更新**。
+2. DSH 会自动移除旧版本、安装新版本并重新启用；安装失败会自动装回旧版本。
+
+`index.json` 里每个版本都固定到一个 Git 提交，DSH 只接受同一仓库目录下的新提交。
 
 ## 使用
 
@@ -77,7 +97,19 @@ client.js           Client 侧控件、位置计算、滚动与清理
 locale/             插件管理页中英文元数据
 docs/               详情页文档与功能预览图
 icon.svg            插件图标
+index.json          插件市场索引（“发现”页的安装与更新数据源）
+scripts/release.mjs 发版脚本：升版本、写索引、推送
 ```
+
+### 发布新版本
+
+```sh
+node scripts/release.mjs patch   # 或 minor / major / 1.2.0
+```
+
+脚本依次：升 `package.json` 版本并提交 → 把新版本写入根目录 `index.json`（固定到该发布提交）并提交 → 推送 `origin main`。推送后在 **插件 → 发现** 点刷新即可看到 **更新**。
+
+`index.json` 是 DSH 插件市场索引（格式 1）：`versions` 按版本从高到低排列，每个版本记录 `version`、`publishTimestamp`、`source`（`type: "git"`、仓库地址、完整提交 SHA、`engines.dsh`）。
 
 ### 工作方式
 

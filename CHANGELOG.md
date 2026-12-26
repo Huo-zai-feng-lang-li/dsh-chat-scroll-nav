@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-26
+
+### Added
+
+- Plugin market index `index.json` (format 1) listing each released version with its full Git commit and `engines.dsh`, so a copy installed from Git can update from the Plugins **Discover** tab.
+- `scripts/release.mjs`: one command bumps the version, records the release commit in the index, and pushes both commits to GitHub.
+
+### Changed
+
+- README install and upgrade instructions: GitHub (Git commit) installation supports one-click updates; local directory installation remains for development.
+- Compatibility notes now match `engines.dsh` `^0.4.0-alpha.2`.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

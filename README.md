@@ -18,17 +18,28 @@ DeepSeek Harness (DSH) Client plugin that adds **Previous prompt** and **Next pr
 
 ## Compatibility
 
-- Built and verified against DeepSeek Harness `0.3.0-rc.4` (Desktop profile).
-- `engines.dsh`: `^0.3.0-rc.4`.
+- Built and verified against DeepSeek Harness `0.4.0-alpha.2` (Desktop profile).
+- `engines.dsh`: `^0.4.0-alpha.2`.
 - Uses only the DSH Client-provided `slots`, `locale`, and React instance. No third-party runtime dependency and no build step.
 
 ## Install
 
-### DSH UI
+### From GitHub (one-click updates)
+
+Only a copy installed from a Git commit can be updated with the **Update** button.
+
+- **Through Discover (recommended)**: open **Plugins → Discover**, click **Add index source**, enter this repository address `https://github.com/Huo-zai-feng-lang-li/dsh-chat-scroll-nav`, then click **Install** on the plugin card. Discover comes from the optional **Custom plugin indexes** bundle; turn it on on the Plugins page when there is no Discover tab.
+- **Pin a commit by hand**: open **Plugins → Installed → Add plugin** and paste `git+https://github.com/Huo-zai-feng-lang-li/dsh-chat-scroll-nav.git#<40-digit commit SHA>` (copy the SHA from the commit page on GitHub).
+
+After installing from GitHub the plugin code lives in the profile's `node_modules`, so local edits in a workspace do not take effect automatically. Publish a new version after changing the code (see "Release a new version").
+
+### DSH UI (local directory, for development)
 
 1. Open **Plugins → Installed → Add plugin**.
 2. Choose this repository directory (or the cloned directory).
 3. Confirm **Chat prompt navigation** / **聊天提问导航** is enabled.
+
+> A copy installed as a local directory (`link:`) has no update channel; use the GitHub installation above for one-click updates.
 
 ### DSH CLI
 
@@ -38,6 +49,15 @@ dsh plugin --profile desktop add ./dsh-chat-scroll-nav
 ```
 
 `dsh plugin --profile desktop ...` forwards the remaining arguments to the profile's pnpm. If the bundle is not yet enabled, turn on **Chat prompt navigation** / **聊天提问导航** on the Plugins page.
+
+## Update
+
+After a new version is published, open **Plugins → Discover** and click **Refresh** (a fetched index is cached for about 10 minutes; Refresh reads it again):
+
+1. The plugin card shows an **Update** button; click it and confirm in the dialog.
+2. DSH removes the old version, installs the new one, and enables it again; a failed install restores the old version.
+
+Every version in `index.json` pins a full Git commit, and DSH accepts only commits of the same repository directory.
 
 ## Usage
 
@@ -77,7 +97,19 @@ client.js           Client control, placement, scrolling, and cleanup
 locale/             Plugin Manager metadata (en, zh)
 docs/               Detail document(s) and feature preview
 icon.svg            Plugin icon
+index.json          Plugin market index (install and update data for Discover)
+scripts/release.mjs Release script: bump version, write index, push
 ```
+
+### Release a new version
+
+```sh
+node scripts/release.mjs patch   # or minor / major / 1.2.0
+```
+
+The script bumps the `package.json` version and commits it, adds the new version to `index.json` pinned to that release commit and commits the index, then pushes `origin main`. After the push, **Plugins → Discover** offers **Update**.
+
+`index.json` is the DSH plugin market index (format 1): `versions` is ordered newest first and each version records `version`, `publishTimestamp`, and `source` (`type: "git"`, repository URL, full commit SHA, `engines.dsh`).
 
 ### How it works
 
