@@ -1,6 +1,6 @@
 {
   "name": "dsh-chat-scroll-nav",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Adds previous-prompt and next-prompt buttons beside the chat's back-to-bottom control.",
   "license": "MIT",
   "author": "DSH community contributors",
